@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "projection": {
     "source": "ardacraft_equal_scale_grid",
     "x_center": 10651.5,
@@ -8,6 +8,7 @@
     "world_span": 43007.0,
     "canvas_aspect": 2.0
   },
+  "projection_sha256": "0d8912ec357141a85f1f75dbfcb770b14ae3c9bbef5ab6e488defbf48b3d2917",
   "feature_counts": {
     "mainland_vertices": 1251,
     "offshore_islands": 9,
@@ -17,7 +18,10 @@
     "ridge_axes": 9,
     "passes": 10,
     "river_valley_controls": 24,
-    "biome_zones": 21
+    "biome_zones": 21,
+    "forest_source_zones": 15,
+    "forest_source_components": 57,
+    "river_control_vertices": 771
   },
   "anchor_count": 42,
   "landmark_count": 62,

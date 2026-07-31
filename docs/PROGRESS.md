@@ -518,3 +518,23 @@
   with zero new error lines and zero mod-unique diagnostics. This greens the component
   batch's integration contract only; close-zoom material feathering, the other physical
   defects, the nine-theatre audit, and explicit owner acceptance keep M2 red.
+- A source-ridge feathered material candidate was statically valid but missed the
+  600-second post-cache interactivity bound twice on identical fingerprint `0f65a5e5`,
+  including a repeat begun with 23 GB free RAM. It emitted no map/material diagnostic,
+  was logged in `BLOCKERS.md`, and was fully reverted. The working runtime is byte-exact
+  to the pushed/smoked v25 cache.
+- The scale audit measures a 70.29%-wide by 100%-high land bounding box with land already
+  touching both vertical crop edges. Uniform enlargement would clip binding north/south
+  geography, so the equal-scale projection is retained. Belfalas likewise remains on
+  its hash-pinned source ring: 2,043 raw vertices cover the audited window and the
+  committed simplification is already sub-location-pixel precise.
+- The first alternate small-water representation is now generated coherently. The three
+  exact Arda Maps pools east of Hobbiton remain lake-biome polygons but no longer cut
+  engine water or depress their host terrain; wet pond and feathered transition material
+  carry their visible identity. The full 12,104-location world and generator-v27 cache
+  rebuilt successfully, and targeted control/cache/reference checks pass. Its live
+  Hobbiton close probe deferred without launch because Antiquitas owned the shared slot.
+- Cartographic validation now hash-pins the complete reviewed projection geometry in
+  addition to its feature counts and landmark tolerances. Any future movement of a coast,
+  island, lake, mountain, summit, pass, woodland, river, or density envelope must be an
+  explicit source-review event rather than an unnoticed generator drift.

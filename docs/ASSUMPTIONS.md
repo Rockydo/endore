@@ -131,3 +131,10 @@ about Middle-earth.
 - † The Harlond below Minas Tirith is an operational Gondorian port on
   TA 3018.1.1. It remains owned even while most nearby Ithilien locations are
   deliberately wilderness; the wilderness mask cannot override its port rank.
+- † Arda Maps supplies named source polylines for 22 of the 24 production
+  river controls. It does not expose equivalent named channel geometry for
+  the Morgulduin or Harnen in the quarantined Third Age payload. Those two
+  axes are therefore restrained reconciliations from their canonical
+  endpoints and the owner-approved macro map; they remain visibly identified
+  as judgment geometry in the source rebuild rather than being presented as
+  surveyed data.
