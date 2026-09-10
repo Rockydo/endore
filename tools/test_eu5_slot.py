@@ -53,8 +53,6 @@ def git(root: Path, *args: str) -> None:
 
 
 def main() -> int:
-    peer = peer_root()
-    require((peer / "config/local_paths.json").is_file(), f"peer repo missing: {peer}")
     import runtime_state
 
     require(
@@ -62,6 +60,13 @@ def main() -> int:
         f"foreign runtime_state import: {runtime_state.__file__}",
     )
     test_root = ROOT / ".tmp" / f"eu5-slot-test-{uuid.uuid4().hex}"
+    # A disposable second repository exercises real cross-repo exclusion
+    # without depending on or modifying a migrated reference installation.
+    peer = test_root / "peer"
+    (peer / "config").mkdir(parents=True)
+    peer_config = json.loads((ROOT / "config/local_paths.json").read_text(encoding="utf-8-sig"))
+    peer_config["repo_dir"] = str(peer)
+    (peer / "config/local_paths.json").write_text(json.dumps(peer_config), encoding="utf-8")
     old_override = os.environ.get(ROOT_ENV)
     os.environ[ROOT_ENV] = str(test_root)
     child: subprocess.Popen[bytes] | None = None

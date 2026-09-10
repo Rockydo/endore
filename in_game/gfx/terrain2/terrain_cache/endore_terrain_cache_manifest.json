@@ -2,7 +2,7 @@
   "generator": "gen_terrain_cache.py",
   "generator_version": 60,
   "source": "in_game/gfx/terrain2/heightmap.png",
-  "source_sha256": "ebec3ed2ebef5c112bcafe738dab01922491f9a185278b47c709602af69f159b",
+  "source_sha256": "cb91c1f9b30fd3be5571751507c137aee6031919fb9837b971c22711144a86b6",
   "source_resolution": [
     65536,
     32768
@@ -17,9 +17,9 @@
   ],
   "native_river_surface": "indexed_raster_only",
   "material_sources": {
-    "in_game/gfx/terrain2/heightmap.png": "ebec3ed2ebef5c112bcafe738dab01922491f9a185278b47c709602af69f159b",
+    "in_game/gfx/terrain2/heightmap.png": "cb91c1f9b30fd3be5571751507c137aee6031919fb9837b971c22711144a86b6",
     "docs/world/control/biomes.png": "c041b21d3569e1552e3a754f04dee0d045134a5f8e72a2fd8549d8f1a569e7d3",
-    "docs/world/control/projection.json": "d6a82d0013f67fd6cb2f2568e8642f64ea6069f3f67bb2c0fb972fddd0d62d2e",
+    "docs/world/control/projection.json": "a2a6184aa03aa07cadbc2309467d1efb8b958b60fe3c25823896c638abc52dfd",
     "in_game/gfx/terrain2/materials.txt": "72ea28166411f205820c320a999d65f8006f6be90018763baf6328241105b523"
   },
   "mip_layout": [
@@ -86,12 +86,12 @@
   },
   "outputs": {
     "heightmap.bin": {
-      "bytes": 82886556,
-      "sha256": "9d08fe5687d2786c012d67f280033f9377acf69569521fe29601e6d56169d957"
+      "bytes": 82886493,
+      "sha256": "e14177eec2868dbafe5e6a2039801488e9423992648eca99ad0f064624855be9"
     },
     "heightmap.info": {
       "bytes": 5196939,
-      "sha256": "8f13c6dd3374d9d061ea0c410ec70b6f9d3f367f5b52e5357f73e5bf830c076a"
+      "sha256": "5f83a2c8d1c9274c9fb7127d6030c322abed68bd9dd0e78cc586d22bd1eb846c"
     },
     "index_map.bin": {
       "bytes": 0,
@@ -110,12 +110,12 @@
       "sha256": "069825b0b209ac0326ca9dc82aaac43a7158043942385a62d7564e00ac6f8a5e"
     },
     "materials.bin": {
-      "bytes": 23057583,
-      "sha256": "f6e888529bff6ce074c1b322a1c9d0e59c0d042efe8c1f2f0489ce5fe04bebb6"
+      "bytes": 23057579,
+      "sha256": "5bbcabba98fc260a76cdda08635cf71cc509c9baba71f4077ef9d8978909294a"
     },
     "materials.info": {
       "bytes": 5187505,
-      "sha256": "2e5f53a227bbdce420e8216766ffb4fed4583287cf619d76a117a8f53b8ddada"
+      "sha256": "193732c0243042b14c80f41c5e31653e98a55604c1fcc139c36b6bb1eb6b87ed"
     },
     "quadtree_nodes.bin": {
       "bytes": 67108880,
@@ -123,7 +123,7 @@
     },
     "checksum.json": {
       "bytes": 58,
-      "sha256": "b3dab0886108d7347beac06612528fe9946f6af9e54ff4f02408161f8c69f17b"
+      "sha256": "41908e9d11da6f332292737b31a86b050a3d4500657bc7ef1f4392d988857c4d"
     }
   }
 }

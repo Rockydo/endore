@@ -28,7 +28,7 @@ from eu5_slot import (
 from runtime_state import directory as runtime_state_directory
 
 ROOT = Path(__file__).resolve().parents[1]
-PYTHON = ROOT / ".venv/Scripts/python.exe"
+PYTHON = Path(sys.executable)
 TIMESTAMP = re.compile(r"^\[\d\d:\d\d:\d\d\]")
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -229,12 +229,8 @@ def main() -> int:
                 if runtime_link_needs_repair(config):
                     subprocess.run(
                         [
-                            "powershell",
-                            "-NoProfile",
-                            "-ExecutionPolicy",
-                            "Bypass",
-                            "-File",
-                            str(ROOT / "tools/link_mod.ps1"),
+                            str(PYTHON),
+                            str(ROOT / "tools/link_mod.py"),
                         ],
                         cwd=ROOT,
                         check=True,

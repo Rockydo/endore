@@ -38,6 +38,11 @@ def registry_value(hive: object, key: str, value: str) -> str | None:
 
 def steam_root() -> Path:
     candidates: list[Path] = []
+    if os.name != "nt":
+        for candidate in (Path.home() / ".local/share/Steam", Path.home() / ".steam/steam",
+                          Path.home() / ".var/app/com.valvesoftware.Steam/data/Steam"):
+            if (candidate / "steamapps/libraryfolders.vdf").is_file():
+                return candidate.resolve()
     if os.name == "nt":
         for value in ("SteamPath", "InstallPath"):
             found = registry_value(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", value)
@@ -65,7 +70,7 @@ def steam_root() -> Path:
 def parse_library_paths(vdf: Path) -> list[Path]:
     text = vdf.read_text(encoding="utf-8", errors="replace")
     found = [
-        Path(bytes(match, "utf-8").decode("unicode_escape"))
+        Path(match.replace("\\\\", "\\"))
         for match in re.findall(r'"path"\s+"([^"]+)"', text)
     ]
     unique: list[Path] = []
@@ -93,7 +98,7 @@ def is_game_dir(path: Path) -> bool:
 
 def discover_game(steam: Path) -> tuple[Path, Path, list[Path]]:
     vdf = steam / "steamapps/libraryfolders.vdf"
-    libraries = parse_library_paths(vdf) if vdf.is_file() else []
+    libraries = list(dict.fromkeys([steam, *(parse_library_paths(vdf) if vdf.is_file() else [])]))
     for root in drive_candidates():
         library = root / "SteamLibrary"
         if library.exists() and library.resolve() not in libraries:
@@ -111,6 +116,24 @@ def discover_game(steam: Path) -> tuple[Path, Path, list[Path]]:
         if is_game_dir(candidate):
             return candidate.resolve(), library.resolve(), priority
     raise RuntimeError(f"{GAME_NAME} was not found in {len(priority)} Steam libraries")
+
+
+def proton_runtime(proton: Path, libraries: list[Path]) -> Path:
+    """Resolve Proton's declared runtime dependency from installed Steam manifests."""
+    manifest = (proton.parent / 'toolmanifest.vdf').read_text(encoding='utf-8')
+    required = re.search(r'"require_tool_appid"\s+"(\d+)"', manifest)
+    if not required:
+        raise RuntimeError('Proton does not declare a discoverable Steam runtime dependency')
+    appid = required.group(1)
+    for library in libraries:
+        path = library / f'steamapps/appmanifest_{appid}.acf'
+        if not path.is_file():
+            continue
+        fields = dict(re.findall(r'"([^\"]+)"\s+"([^\"]*)"', path.read_text(encoding='utf-8')))
+        runtime = library / 'steamapps/common' / fields.get('installdir', '') / 'run'
+        if runtime.is_file():
+            return runtime.resolve()
+    raise RuntimeError(f'Proton requires Steam runtime app {appid}, which is not installed')
 
 
 def documents_dir() -> Path:
@@ -161,12 +184,12 @@ def main() -> int:
     game, library, libraries = discover_game(steam)
     documents = documents_dir()
     user_dir = documents / "Paradox Interactive" / GAME_NAME
-    work_drive = Path(game.anchor)
+    work_drive = Path(game.anchor) if os.name == "nt" else repo.parent
     manifest = app_manifest(library)
     data = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "steam_dir": str(steam),
-        "steam_exe": str((steam / "steam.exe").resolve()),
+        "steam_exe": str((steam / "steam.exe").resolve()) if os.name == "nt" else shutil.which("steam"),
         "steam_libraries": [str(item) for item in libraries],
         "game_dir": str(game),
         "game_exe": str((game / GAME_EXE).resolve()),
@@ -183,9 +206,23 @@ def main() -> int:
         "mod_visibility": "unconfigured",
         "free_bytes": {
             "work_drive": free_bytes(work_drive),
-            "system_drive": free_bytes(Path(os.environ.get("SystemDrive", "C:") + "\\")),
+            "system_drive": free_bytes(Path(os.environ.get("SystemDrive", "C:") + "\\")) if os.name == "nt" else free_bytes(repo),
         },
     }
+    if os.name != "nt":
+        proton_candidates = [p / "steamapps/common/Proton - Experimental/proton" for p in libraries]
+        proton = next((p for p in proton_candidates if p.is_file()), None)
+        if proton is None:
+            raise RuntimeError("Steam Proton Experimental is not installed")
+        data.update({
+            "platform": "linux-proton",
+            "proton": str(proton),
+            "steam_runtime": str(proton_runtime(proton, libraries)),
+            "proton_prefix": str(work_drive / "endore_runtime/proton"),
+            "runtime_state_dir": str(work_drive / "endore_runtime/state"),
+            "reference_repo": str(work_drive / "antiqvitas-reference"),
+            "renderer": "DX12",
+        })
     if not is_game_dir(game):
         raise RuntimeError("GAME_DIR sentinel validation failed")
     if game.drive.upper() == "C:":

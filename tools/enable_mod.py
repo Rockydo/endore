@@ -112,6 +112,8 @@ def main() -> int:
     playsets = user_dir / "playsets.json"
     sqlite = user_dir / "launcher-v2.sqlite"
     mod_path = str(config["mod_dir"] or config["repo_dir"]) if args.enable else None
+    if mod_path and config.get("platform") == "linux-proton":
+        mod_path = "U:/mod/endore"
     if playsets.exists() or not sqlite.exists():
         configure_json(playsets, mod_path)
         print(f"active playset: {'ENDORE' if mod_path else 'vanilla'} ({playsets})")

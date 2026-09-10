@@ -497,3 +497,29 @@ Europa Universalis V 1.3.1.1 (Pavia), checksum 7917; metadata uses comparator `1
   wheel-in detents visibly resolve the exact Old Forest (`me_land_4390`) as dense individual
   canopy. M2 close evidence must use this calibrated depth (or a documented one-detent
   contextual backoff), while regional screenshots preserve broader orientation.
+
+
+## Linux recovery, build 24187685 — 2026-09-10
+
+- Proton Experimental 11.0-20260903c declares Steam Linux Runtime 4 (appid
+  4183110). Direct Proton starts repeatedly stalled before initialization; the
+  declared runtime restored fresh vanilla and ENDÓRË launches. The paired smoke
+  passed with zero new normalized error lines. Cache and prefix writes remain
+  under the isolated workspace, with read-only retail assets mapped through R:.
+- EU5's 250-character texture-path ceiling also applies under Wine. U: maps the
+  isolated user directory and shortens the mod playset to `U:/mod/endore/`.
+- Native Xwayland client capture and window-directed pointer/held-key events
+  work. KWin geometry must settle after resize before calculating capture crops.
+  F6 opens the console once its conflicting Military Tab action is cleared.
+  Command punctuation on AZERTY requires exact clipboard paste; synthetic
+  AltGr braces were corrupted. Country switching and source-bound Old Forest
+  camera transforms have independently executed in the live game.
+- The installed `platform_specific_game_data/log_settings_live.json` gives the
+  `tests` category no sinks. The executable accepts `--log-settings`; a private
+  copy merging the recovered test settings creates `logs/tests.log`. Normal
+  diagnostic sinks remain intact. The atlas collector now rejects console
+  command echoes and requires a structured engine assertion for its exact
+  session marker.
+- Current review captures use the later eight-detent contextual depth described
+  in PROGRESS (6 August), superseding the earlier sixteen-detent review wording
+  above. Sixteen remains a separate maximum-close renderer probe.

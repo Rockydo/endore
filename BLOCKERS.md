@@ -663,3 +663,60 @@ their derived controls are enforced by `tools/cartography_reference_audit.py`.
 Do not retry those interactive pages as an unattended loop. Use the retained verified
 source assets for static work; resume direct visual verification only when the shared EU5
 lease becomes available.
+
+## 2026-09-09 — Linux debug console input
+
+Status: resolved on 10 September by conflict-free F6 and KDE clipboard paste.
+Direct XTest/uinput grave-key probes and window-directed X11 console-key variants
+did not visibly open the debug console. Window-directed Space does advance/pause
+the live simulation, so game input as a whole is functional. The old gold-pixel
+console detector also matches the main-menu art and must be hardened before any
+console command is credited. The replacement verifies three toolbox headings,
+clears the Military Tab F6 conflict, and preserves exact AZERTY punctuation via
+Klipper. Actual country switching, Old Forest camera centering, and close canopy
+rendering are captured in `docs/screens/20260910_steam_runtime/`. The failed
+native bridge remains diagnostic history, not the production input route.
+
+## 2026-09-09 — migrated Git publishing credentials
+
+Status: Git transport blocked; authenticated GitHub connector has repository push
+permission. HTTPS Git has no credential helper; SSH has no accepted user key.
+The stale SSH host fingerprint was checked against GitHub HTTPS `/meta` using a
+private temporary known-hosts file; host verification succeeds, authentication
+still fails. Do not disable host verification or search unrelated secret stores.
+API publication is available for Git objects, but changed LFS terrain objects
+need a supported upload route before publishing their pointer. Continue local
+verified work; never publish a pointer whose object has not been uploaded.
+
+Native bridge follow-up: the helper builds and verifies Wine foreground ownership,
+but both scan-code and virtual-key injection return success without changing the
+game, including a Space control probe. Treat SendInput success as transport-only.
+Do not repeat these keyboard routes. A separate process-console (`-console`)
+route is another distinct candidate; mouse/xdotool Space support remains usable.
+
+## 2026-09-10 — Linux pre-render startup regression
+
+Status: resolved by the required Steam runtime; repeated paired smoke passed.
+Fresh debug mod launches on NVIDIA and the AMD integrated GPU both remained
+entirely black with debug.log at 20,480 bytes before initialization. Verified
+foreground activation did not resolve it. A control removing the new F8 console
+binding also stalled. A fresh unmodded vanilla smoke control reproduced the same
+failure, including with the earlier game-binaries working directory restored.
+Evidence is in `endore-migration/deep-03.log`, `deep-igpu.log`,
+`deep-binding-control.log`, and `smoke-20260910-*.log`, with game-only captures in
+`docs/screens/20260910_linux_control/`.
+
+The installed game build is unchanged (24187685). NVIDIA VRAM pressure was
+observed but is not a sufficient explanation because the AMD control also failed.
+Four game worker threads remain busy while file-read counters stop growing.
+Do not modify content or accept empty error logs as a successful launch.
+The earlier paired smoke and short live Observer proof remain historical passes.
+
+Resolution candidate: neither disabling NTSYNC/FSYNC nor a clean non-debug
+vanilla prefix fixed direct Proton execution. The installed Proton manifest
+requires Steam Linux Runtime 4 (app 4183110). Running through that container
+instead cleared the black frame, loaded ENDÓRË, and entered live Observer.
+This is now the Linux launch implementation. The repeated paired vanilla/mod
+smoke passed on 10 September with zero new lines and the exact Linux tree
+fingerprint. See `endore-migration/smoke-steam-runtime-02.log`. M2 physical-map
+acceptance remains a separate open gate.

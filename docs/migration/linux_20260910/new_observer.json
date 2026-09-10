@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-09-10T07:36:50.012842+00:00",
+  "steps": [
+    "new-game-clicked:attempt1",
+    "new-game-joined-active-transition:attempt1",
+    "fresh-country-selection-ready",
+    "live-observer-ready"
+  ],
+  "completed_at": "2026-09-10T07:38:50.447421+00:00"
+}

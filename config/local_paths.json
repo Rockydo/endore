@@ -1,29 +1,32 @@
 {
-    "generated_at_utc":  "2026-08-02T21:40:17.061904+00:00",
-    "steam_dir":  "C:\\Program Files (x86)\\Steam",
-    "steam_exe":  "C:\\Program Files (x86)\\Steam\\steam.exe",
-    "steam_libraries":  [
-                            "G:\\SteamLibrary",
-                            "D:\\SteamLibrary",
-                            "C:\\Program Files (x86)\\Steam",
-                            "F:\\SteamLibrary"
-                        ],
-    "game_dir":  "G:\\SteamLibrary\\steamapps\\common\\Europa Universalis V",
-    "game_exe":  "G:\\SteamLibrary\\steamapps\\common\\Europa Universalis V\\binaries\\eu5.exe",
-    "game_build_id":  "24187685",
-    "game_app_id":  "3450310",
-    "game_manifest":  "G:\\SteamLibrary\\steamapps\\appmanifest_3450310.acf",
-    "work_drive":  "G:\\",
-    "repo_dir":  "G:\\EUV mods\\endore",
-    "documents_dir":  "C:\\Users\\Alvin\\Documents",
-    "user_dir":  "G:\\endore_user_data",
-    "user_dir_ascii_safe":  true,
-    "candidate_relocated_user_dir":  "G:\\endore_user_data",
-    "mod_dir":  "G:\\endore_user_data\\mod\\endore",
-    "mod_visibility":  "user_dir_relocation+junction",
-    "free_bytes":  {
-                       "work_drive":  1099040411648,
-                       "system_drive":  8537952256
-                   },
-    "original_user_dir":  "C:\\Users\\Alvin\\Documents\\Paradox Interactive\\Europa Universalis V"
+  "generated_at_utc": "2026-09-09T23:18:52.481124+00:00",
+  "steam_dir": "/home/alvinh/.local/share/Steam",
+  "steam_exe": "/usr/bin/steam",
+  "steam_libraries": [
+    "/home/alvinh/.local/share/Steam"
+  ],
+  "game_dir": "/home/alvinh/.local/share/Steam/steamapps/common/Europa Universalis V",
+  "game_exe": "/home/alvinh/.local/share/Steam/steamapps/common/Europa Universalis V/binaries/eu5.exe",
+  "game_build_id": "24187685",
+  "game_app_id": "3450310",
+  "game_manifest": "/home/alvinh/.local/share/Steam/steamapps/appmanifest_3450310.acf",
+  "work_drive": "/home/alvinh/ai",
+  "repo_dir": "/home/alvinh/ai/endore",
+  "documents_dir": "/home/alvinh/Documents",
+  "user_dir": "/home/alvinh/ai/endore_user_data",
+  "user_dir_ascii_safe": true,
+  "candidate_relocated_user_dir": "/home/alvinh/ai/endore_user_data",
+  "mod_dir": "/home/alvinh/ai/endore_user_data/mod/endore",
+  "mod_visibility": "user_dir_relocation+symlink",
+  "free_bytes": {
+    "work_drive": 1403232374784,
+    "system_drive": 1403232374784
+  },
+  "platform": "linux-proton",
+  "proton": "/home/alvinh/.local/share/Steam/steamapps/common/Proton - Experimental/proton",
+  "steam_runtime": "/home/alvinh/.local/share/Steam/steamapps/common/SteamLinuxRuntime_4/run",
+  "proton_prefix": "/home/alvinh/ai/endore_runtime/proton",
+  "runtime_state_dir": "/home/alvinh/ai/endore_runtime/state",
+  "reference_repo": "/home/alvinh/ai/antiqvitas-reference",
+  "renderer": "DX12"
 }

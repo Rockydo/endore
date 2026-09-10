@@ -1,0 +1,41 @@
+.venv/bin/python tools/run_checks.py validate
+validate: 7 command(s)
+[1/7] tools/test_eu5_slot.py
+eu5_slot_test: PASS (cross-repo exclusion, PID handoff, stale recovery)
+[2/7] tools/test_gamedriver.py
+test_gamedriver: PASS
+[3/7] tools/capture_m2_theatres.py
+capture_m2_theatres: PASS (source- and course-bound localized camera targets)
+[4/7] tools/cartography_reference_audit.py
+cartography_reference_audit: PASS
+[5/7] tools/m2_controls.py
+m2_controls: PASS
+[6/7] tools/m2_world.py
+m2_world: controls PASS
+/home/alvinh/ai/endore/.venv/lib/python3.12/site-packages/PIL/Image.py:3578: DecompressionBombWarning: Image size (134217728 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+m2_world: locations PASS
+m2_world: definitions PASS
+m2_world: heightmap PASS
+m2_world: materials PASS
+gen_terrain_cache: PASS (174,763 indexed tiles, Arda material paint, zero Earth decal layers)
+m2_world: terrain_cache PASS
+/home/alvinh/ai/endore/.venv/lib/python3.12/site-packages/PIL/Image.py:3578: DecompressionBombWarning: Image size (134217728 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+m2_world: rivers PASS
+m2_world: adjacencies PASS
+m2_world: map_config PASS
+m2_world: flatmap PASS
+m2_world: border_style PASS
+m2_world: map_objects PASS
+m2_world: locators PASS
+m2_world: runtime PASS
+m2_world: quarantine PASS
+m2_world: realms PASS
+m2_world: peoples PASS
+m2_world: census PASS
+m2_world: templates PASS
+m2_world: PASS in 211.2s
+[7/7] tools/pdxlint.py
+pdxlint: PASS
+validate: PASS

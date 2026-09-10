@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import tempfile
 import sys
+from unittest.mock import patch
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -24,11 +25,12 @@ from gamedriver import (
     observer_pause_banner,
     observer_start_button_state,
     observer_toggle_ready,
+    prepare_runtime_test_log,
     set_fixed_bindings,
     set_player_visual_settings,
     transition_completion_signal,
 )
-from capture_m2_theatres import REVIEW_CLOSE_ZOOM_IN, close_zoom_steps
+from capture_m2_theatres import REVIEW_CLOSE_ZOOM_IN, close_zoom_steps, runtime_test_log_lines
 from smoketest import restore_settings, runtime_link_needs_repair, settings_snapshot
 
 
@@ -87,7 +89,39 @@ def main() -> int:
         ),
         "an existing mod path and matching relocated user directory must pass",
     )
-    with tempfile.TemporaryDirectory(dir="G:\\") as directory:
+    temp_root = TOOLS.parent / ".tmp"
+    temp_root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=temp_root) as directory:
+        game_dir = Path(directory) / "retail"
+        logging_dir = game_dir / "platform_specific_game_data"
+        logging_dir.mkdir(parents=True)
+        original_logging = {"loggers": [
+            {"category": "game", "always_flush_level": "error", "sinks": [
+                {"type": "rotating_file", "file_name": "error", "log_level": "error"}]},
+            {"category": "tests", "always_flush_level": "error", "sinks": []}]}
+        logging_file = logging_dir / "log_settings_live.json"
+        logging_file.write_text(json.dumps(original_logging))
+        configured = prepare_runtime_test_log({"game_dir": str(game_dir), "user_dir": directory})
+        loggers = {row["category"]: row for row in json.loads(configured.read_text())["loggers"]}
+        require(json.loads(logging_file.read_text()) == original_logging,
+                "runtime test logging must never modify the installed configuration")
+        require(loggers["game"] == original_logging["loggers"][0],
+                "adding test sinks must preserve the complete normal error logger")
+        require(loggers["tests"]["sinks"][0]["file_name"] == "tests",
+                "the engine tests category needs an actual file sink")
+        probe_logs = Path(directory) / "logs"
+        probe_logs.mkdir()
+        marker = "me_m2_map_runtime_pass_probe"
+        write(probe_logs / "debug.log",
+              f"Running console command: effect test_log = {{ name = me_m2_map_test text = {marker} }}",
+              f"[TEST_NAME][me_m2_map_test][CUSTOM_MESSAGE][{marker}_stale][DATE][3018.1.1]")
+        with patch("capture_m2_theatres.RUNTIME_LOG_DIR", probe_logs):
+            require(not runtime_test_log_lines(marker),
+                    "console echoes and other session markers must not prove engine execution")
+            write(probe_logs / "game.log",
+                  f"[TEST_NAME][me_m2_map_test][CUSTOM_MESSAGE][{marker}][DATE][3018.1.2]")
+            require(len(runtime_test_log_lines(marker)) == 1,
+                    "only an exact structured engine assertion may pass the runtime gate")
         settings = Path(directory) / "pdx_settings.json"
         original_settings = {
             "Audio": {"personal_volume": 0.37},
@@ -132,7 +166,7 @@ def main() -> int:
             encoding="utf-8"
         )
         require(
-            'input_action="mapmode_slot_1"\n\tscancode=16\n\tmodifier=ctrl'
+            'input_action="mapmode_slot_1"\n\tscancode=20\n\tmodifier=ctrl'
             in bindings,
             "terrain evidence must retain retail Ctrl+Q first-slot binding",
         )

@@ -19,7 +19,7 @@ INDEX = ROOT / "docs" / "world" / "derived" / "location_index.csv"
 LOCALIZATION = ROOT / "in_game" / "localization" / "english" / "m2_map_l_english.yml"
 PROJECTION = ROOT / "docs" / "world" / "control" / "projection.json"
 EX_TEMPFAIL = 75
-RUNTIME_LOG_DIR = Path(r"G:\endore_user_data\logs")
+RUNTIME_LOG_DIR = Path(json.loads((ROOT / "config/local_paths.json").read_text(encoding="utf-8-sig"))["user_dir"]) / "logs"
 ERROR_LOG = RUNTIME_LOG_DIR / "error.log"
 ERROR_TIMESTAMP = re.compile(r"^\[\d\d:\d\d:\d\d\]")
 # ``Camera.SetTransform``'s audited 1800-distance source centre is a reliable
@@ -306,7 +306,11 @@ def runtime_test_log_lines(marker: str) -> list[str]:
     for path in sorted(RUNTIME_LOG_DIR.glob("*.log")):
         try:
             for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-                if marker in line:
+                if re.search(
+                    r"\[TEST_NAME\]\[me_m2_map_test\]\[CUSTOM_MESSAGE\]\["
+                    + re.escape(marker) + r"\]\[DATE\]\[[^\]]+\]",
+                    line,
+                ):
                     lines.append(f"{path.name}: {line}")
         except OSError:
             continue
@@ -446,8 +450,8 @@ def reset_and_capture(query: str, zoom: int, name: str, session: str) -> int:
         ("scroll", str(-zoom), "--settle", "4"),
         (
             "move",
-            "0.95",
-            "0.10",
+            "0.15",
+            "0.08",
             "--settle",
             "3",
             "--capture",
@@ -479,8 +483,8 @@ def reset_and_capture_close(
         ("scroll", str(close_zoom_steps(backoff)), "--duration", "3", "--settle", "5"),
         (
             "move",
-            "0.95",
-            "0.10",
+            "0.15",
+            "0.08",
             "--settle",
             "3",
             "--capture",
@@ -525,8 +529,8 @@ def capture_theatre(theatre: Theatre, session: str) -> int:
                 return result
         return driver(
             "move",
-            "0.95",
-            "0.10",
+            "0.15",
+            "0.08",
             "--settle",
             "3",
             "--capture",
@@ -562,7 +566,7 @@ def capture(
         # ``--visual-map`` disables the installed flatmap fallback but
         # deliberately preserves the player's last strategic map mode. M2
         # close evidence must show the native physical Terrain map, so invoke the retail
-        # Ctrl+Q first-slot binding.  This is the actual GUI route documented
+        # first Terrain slot. This is the actual GUI route documented
         # in default.profile and the tutorial; ``mapmode terrain`` is not a
         # retail console command and must never be used as visual proof.
         result = driver(
@@ -591,8 +595,8 @@ def capture(
                 ("scroll", "-32", "--settle", "4"),
                 (
                     "move",
-                    "0.95",
-                    "0.10",
+                    "0.15",
+                    "0.08",
                     "--settle",
                     "3",
                     "--capture",

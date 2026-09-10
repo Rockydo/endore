@@ -1,0 +1,16 @@
+{
+  "01_shire_old_forest_close.png": "ba382e38daf7ce405cb4d63f785f8c11fee86c290f3759b9a95624d24026d035",
+  "03_misty_anduin_close.png": "d25eac97c9cba336c64dbb0af0c3e7ff076396015bad7b6a77d03ccd3e573970",
+  "99_runtime_test.png": "180b8113faf8dc7d17adc7dcacce75dbeebc6988b5e7098359c4773fed2ddc2c",
+  "camera_calibration.txt": "6ff2631033fba062fb64dbc141a606baaf1e86b284d166b506925bb7bf469c00",
+  "debug_calibration_errors.txt": "01a260c9f10cf2893df62edb0b0ab3cd0a2d3113e7a2d6164bcd8f1e53bf6c18",
+  "fresh_country_select.png": "7220d5e57ac18058101ac169b337d9e552db796d819e6efcf09525dc001b883f",
+  "fresh_live.png": "70023f9555ca8e690430c50634fc66c948521b65d81570ca2bb0f45f9ad506f7",
+  "new_observer.json": "2557a13b2dd8bf145fa1154ae1707f8f8589e56a9a20bd81030aad728acdb844",
+  "nondebug_errors.txt": "1405ed0ae8e89c53baa4769bc7d062ea907f372784d064080fcb738baa8c186a",
+  "nondebug_live_after_play.png": "73df1cd91c3b27e6286beea6e4950b802bc483442c8eba1193390a96aae58886",
+  "nondebug_playtest.txt": "b2d2ad776c894b4e01177fa2fb905473921fb1fe90b6e8f1dda084da02bd04af",
+  "paired_smoke.json": "340a117403d3b32eb9a6b37c3c59922d58a6759752553cb70f2851d6b85c1c9f",
+  "runtime_test_results.txt": "797756ccffa5cc631464e59eb5de7c8cb9d495be48ea2d7d89596218615fad26",
+  "validation.txt": "b8c04365aa7c7de530ed5868bd8a8515b9f2229da8b373e8a57cbc251f2c64ed"
+}

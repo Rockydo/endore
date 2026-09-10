@@ -167,6 +167,13 @@ def rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def reference_bytes(path: Path) -> bytes:
+    # The binding audited hashes were captured on Windows. Canonicalize only
+    # line endings to that historical representation; all geometry bytes and
+    # embedded binary-field hashes remain strictly checked.
+    return path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+
+
 def render_report() -> dict:
     targets = rows(TARGETS)
     settlements = rows(SETTLEMENTS)
@@ -187,7 +194,7 @@ def render_report() -> dict:
             f"cartography/settlement key mismatch: missing={missing}, extra={extra}"
         )
 
-    projection_bytes = PROJECTION.read_bytes()
+    projection_bytes = reference_bytes(PROJECTION)
     projection_sha256 = hashlib.sha256(projection_bytes).hexdigest()
     if projection_sha256 != EXPECTED_PROJECTION_SHA256:
         raise ValueError(
@@ -203,7 +210,7 @@ def render_report() -> dict:
         )
     if not RELIEF.is_file():
         raise ValueError("committed Ardacraft-derived numeric relief field is missing")
-    relief_bytes = RELIEF.read_bytes()
+    relief_bytes = reference_bytes(RELIEF)
     if hashlib.sha256(relief_bytes).hexdigest() != EXPECTED_RELIEF_FILE_SHA256:
         raise ValueError("binding Ardacraft-derived relief field changed without review")
     relief = json.loads(relief_bytes)
@@ -222,7 +229,7 @@ def render_report() -> dict:
         raise ValueError("Ardacraft-derived relief provenance or detail regressed")
     if not DRAINAGE.is_file():
         raise ValueError("committed Ardacraft-derived numeric drainage field is missing")
-    drainage_bytes = DRAINAGE.read_bytes()
+    drainage_bytes = reference_bytes(DRAINAGE)
     if hashlib.sha256(drainage_bytes).hexdigest() != EXPECTED_DRAINAGE_FILE_SHA256:
         raise ValueError("binding Ardacraft-derived drainage field changed without review")
     drainage = json.loads(drainage_bytes)

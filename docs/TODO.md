@@ -1,5 +1,16 @@
 # ENDORE backlog
 
+## Priority zero — finish Linux migration
+
+- [X] Complete deterministic generated-terrain rebuild and `make validate`.
+- [X] Calibrate client-coordinate UI guards and first-run modal handling.
+- [X] Restore repeatable startup after the 10 September pre-render stalls.
+- [X] Fix debug-console input with independent camera/country execution proof.
+- [X] Restore structured engine-test logging; reject console echoes as assertions.
+- [X] Complete fresh paired `make smoke` and short automated live-game verification.
+- [ ] Commit the coherent green migration batch and push.
+- [ ] Resume the source-backed M2 physical-map acceptance tasks below.
+
 This is the authoritative forward backlog, not a changelog. Every bullet uses `[ ]` or
 `[X]`. Work always starts with the first unblocked unchecked task. Completed evidence
 belongs in `docs/PROGRESS.md` and `docs/m*/`; do not turn this file into a revision log.
@@ -17,6 +28,11 @@ No milestone after M2 may start while the M2 gate remains unchecked.
   commit one coherent green batch, and push it. A busy lease defers only that runtime gate.
 
 ## M2 - Map v1 (current hard gate)
+
+- [ ] Fix the demonstrated vanilla-formable quarantine leak: `HIN_f` has empty
+  potential/allow and targets Gondor after geography rewriting. Hindustan appeared
+  during the Linux probe. Keep all Earth formables unavailable while preserving
+  required database keys; prove Gondor survives a fresh bounded playtest.
 
 - [X] Publish the v132 source-marker orientation batch with its green paired real-game
   smoke assertion and final validation. Evidence: `docs/m2/V132_SOURCE_MARKER_ORIENTATION.md`.

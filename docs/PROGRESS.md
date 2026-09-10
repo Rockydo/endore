@@ -1,5 +1,26 @@
 # Progress
 
+## 2026-09-10 — Linux recovery in progress
+
+Full Git/LFS history recovered at e408a35; isolated Proton launch restored. Actual
+Middle-earth country selection and live Observer at TA 3018 confirmed; input-driven
+play reached 7 January. The full Linux generator rebuild and paired smoke then
+passed; a fresh automated 45-second Observer interval advanced through January
+without error-log growth. All seven static validation stages passed again on
+10 September. A repeated pre-render stall affecting both vanilla and ENDÓRË was
+cleared by launching through Proton's declared Steam Linux Runtime 4 dependency;
+fresh live Observer now works through that path. Console country switching and
+source-bound camera execution now work through F6 and exact clipboard paste.
+Native Terrain selection and eight-detent Old Forest canopy are captured. The
+atlas test collector now rejects console echoes. Its fresh two-theatre run
+emitted the exact structured `test_log` assertion after 15 seconds of playback.
+The permanent Steam runtime launch passed fresh paired smoke with zero new
+lines, and all seven static validation stages passed. Durable evidence:
+`docs/migration/linux_20260910/`. A separate fresh non-debug 45-second run
+advanced to 16 January with no unexpected errors. Full physical-atlas acceptance
+remains pending, including the demonstrated Earth-formable quarantine leak.
+See `LINUX_MIGRATION.md` for evidence and path mappings. M2 is still reopened.
+
 ## 2026-08-06
 
 - The complete fresh physical atlas now covers all nine continental theatres, four primary

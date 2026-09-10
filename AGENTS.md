@@ -1,5 +1,8 @@
 # AGENTS.md — ENDÓRË
 Source of truth: `docs/ENDORE_MASTER_PLAN.md` (read fully once per session start).
+Linux migration: read `docs/LINUX_MIGRATION.md` for the current filesystem and
+Proton mappings. Historical G: paths in the plan refer to this workspace; the
+installed game remains read-only. Use `.venv/bin/python` and `make` on Linux.
 Loop: pick the top unblocked task in `docs/TODO.md` → implement a large coherent batch →
 `make validate` green → if game-visible, `make smoke` green → milestone verification when
 due → commit and push → update TODO/PROGRESS and any judged DECISIONS/ASSUMPTIONS.

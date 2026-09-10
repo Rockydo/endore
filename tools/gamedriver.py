@@ -66,6 +66,11 @@ def now() -> str:
 
 
 def ensure_steam() -> None:
+    if os.name != "nt":
+        if not any(p.info["name"] == "steam" for p in psutil.process_iter(["name"])):
+            subprocess.Popen([str(config()["steam_exe"])], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(10)
+        return
     result = subprocess.run(
         [
             "powershell",
@@ -130,7 +135,7 @@ def set_fixed_settings(user_dir: Path, *, visual_map: bool = False) -> None:
             # The completed ANTIQVITAS harness on this exact machine pins
             # DX12. Leaving this unset made the fresh ENDÓRË user directory
             # choose Vulkan, which crashed after custom-map game generation.
-            "renderer": "DX12",
+            "renderer": str(config().get("renderer", "DX12")),
             "display_mode": "windowed",
             "resolution": f"{WINDOW_WIDTH}x{WINDOW_HEIGHT}",
             # 70% is an installed-UI setting value verified in a live menu.
@@ -263,9 +268,9 @@ def set_fixed_bindings(user_dir: Path) -> None:
     """Install deterministic map/camera keys for autonomous terrain inspection.
 
     The retail profile binds the first map-mode slot to Ctrl+Q and pins the
-    native ``terrain`` map mode there.  Do not replace it with an arbitrary
-    key: that shortcut is the installed, player-visible return-to-terrain
-    contract and is layout-independent when sent by scan code below.
+    native ``terrain`` map mode there. Binding-file codes are the engine's
+    documented USB/SDL values (Q=20), not Win32 set-1 injection codes (Q=16).
+    Linux uses F6 for the console and clears its conflicting military-tab action.
     """
     path = user_dir / "user_bindings" / "user.bindings"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -289,7 +294,7 @@ binding={
 
 binding={
 \tinput_action="mapmode_slot_1"
-\tscancode=16
+\tscancode=20
 \tmodifier=ctrl
 }
 
@@ -300,6 +305,10 @@ binding={
 """,
         encoding="utf-8",
     )
+    if os.name != "nt":
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write('\nbinding={\n\tinput_action="console"\n\tscancode=63\n}\n'
+                         '\nbinding={\n\tinput_action="top_left_6"\n\tscancode=0\n}\n')
 
 
 def state() -> dict[str, object]:
@@ -354,6 +363,27 @@ def stop_session_process(process: psutil.Process, timeout: int) -> bool:
     return True
 
 
+def prepare_runtime_test_log(cfg: dict) -> Path:
+    """Add test sinks to a private copy of installed logging defaults."""
+    source = Path(cfg["game_dir"]) / "platform_specific_game_data/log_settings_live.json"
+    settings = json.loads(source.read_text(encoding="utf-8-sig"))
+    additions = json.loads((ROOT / "config/m1_test_log_settings.json").read_text())
+    existing = {row["category"]: row for row in settings["loggers"]}
+    for extra in additions["loggers"]:
+        category = extra["category"]
+        if category not in existing:
+            settings["loggers"].append(extra)
+        else:
+            row = existing[category]
+            row["always_flush_level"] = "debug"
+            for sink in extra["sinks"]:
+                if sink not in row["sinks"]:
+                    row["sinks"].append(sink)
+    target = Path(cfg["user_dir"]) / "endore_test_log_settings.json"
+    target.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
 def launch(args: argparse.Namespace) -> int:
     fingerprint = game_visible_fingerprint(ROOT)
     try:
@@ -376,6 +406,12 @@ def launch(args: argparse.Namespace) -> int:
         user_dir = Path(str(cfg["user_dir"]))
         game_exe = Path(str(cfg["game_exe"]))
         close_game_crash_reporters(game_exe)
+        if os.name != "nt":
+            # Select the requested playset only after acquiring the machine
+            # lease. A failed vanilla smoke must not leak into a later mod run.
+            from enable_mod import configure_json
+            configure_json(user_dir / "playsets.json",
+                           "U:/mod/endore" if args.mode == "mod" else None)
         set_fixed_settings(user_dir, visual_map=getattr(args, "visual_map", False))
         set_fixed_bindings(user_dir)
         logs = user_dir / "logs"
@@ -389,20 +425,23 @@ def launch(args: argparse.Namespace) -> int:
             command.append("-debug_mode")
         if args.leavepops:
             command.append("-leavepops")
+        if getattr(args, "visual_map", False):
+            test_settings = prepare_runtime_test_log(cfg)
+            test_settings_arg = str(test_settings) if os.name == "nt" else "U:/endore_test_log_settings.json"
+            command.append(f"--log-settings={test_settings_arg}")
         command.extend(args.extra)
-        flags = subprocess.CREATE_NEW_PROCESS_GROUP
-        if args.hidden:
-            flags |= subprocess.CREATE_NO_WINDOW
-        popen = subprocess.Popen(
-            command,
-            cwd=game_exe.parent,
-            creationflags=flags,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        process = psutil.Process(popen.pid)
+        if os.name == "nt":
+            flags = subprocess.CREATE_NEW_PROCESS_GROUP
+            if args.hidden:
+                flags |= subprocess.CREATE_NO_WINDOW
+            popen = subprocess.Popen(command, cwd=game_exe.parent, creationflags=flags,
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            process = psutil.Process(popen.pid)
+        else:
+            import linux_runtime
+            process, command = linux_runtime.launch(cfg, command)
         value = {
-            "pid": popen.pid,
+            "pid": process.pid,
             "process_create_time": process.create_time(),
             "started_at": now(),
             "command": command,
@@ -451,6 +490,9 @@ def _hwnd_process_id(hwnd: int) -> int:
 
 
 def find_window():
+    if os.name != "nt":
+        import linux_runtime
+        return linux_runtime.find_window(process_from_state().pid)
     import pygetwindow
 
     target_pid = process_from_state().pid
@@ -467,15 +509,31 @@ def find_window():
     return max(candidates, key=lambda item: item.width * item.height) if candidates else None
 
 
+def input_backend():
+    import pyautogui
+    if os.name != "nt":
+        import linux_runtime
+        linux_runtime.install_input_backend(pyautogui, lambda: process_from_state().pid)
+    return pyautogui
+
+
+def capture_screen(region=None):
+    if os.name != "nt":
+        import linux_runtime
+        return linux_runtime.capture(process_from_state().pid, region)
+    pyautogui = input_backend()
+    return pyautogui.screenshot(region=region)
+
+
 def rendered_frame_state(window) -> tuple[bool, float]:
     """Return whether the game client area is visibly rendered and its non-black share."""
-    import pyautogui
+    pyautogui = input_backend()
 
     title_height = min(32, max(0, window.height // 8))
     client_height = window.height - title_height
     if client_height < 40:
         return False, 0.0
-    image = pyautogui.screenshot(
+    image = capture_screen(
         region=(window.left, window.top + title_height, window.width, client_height)
     ).convert("RGB").resize((64, 36))
     pixels = image.load()
@@ -499,13 +557,13 @@ def resource_loading_overlay_present(window) -> tuple[bool, float]:
     fill is stable across the local vanilla and total-conversion menu art,
     unlike the background beneath it.
     """
-    import pyautogui
+    pyautogui = input_backend()
 
     left = window.left + round(window.width * 0.38)
     top = window.top + round(window.height * 0.035)
     width = max(1, round(window.width * 0.25))
     height = max(1, round(window.height * 0.095))
-    image = pyautogui.screenshot(region=(left, top, width, height)).convert("RGB")
+    image = capture_screen(region=(left, top, width, height)).convert("RGB")
     image = image.resize((80, 30))
     pixels = list(
         image.get_flattened_data()
@@ -585,6 +643,8 @@ def load_game_panel_state(image) -> tuple[bool, float]:
 
 def is_hung_window(window) -> bool:
     """Use Windows' own hung-window check; a visible black window is not ready."""
+    if os.name != "nt":
+        return False  # frame/log transitions below remain the liveness gates
     return bool(ctypes.windll.user32.IsHungAppWindow(window._hWnd))
 
 
@@ -623,6 +683,7 @@ def wait_ready(args: argparse.Namespace) -> int:
     last_size = -1
     unchanged_since = time.monotonic()
     saw_window = False
+    modal_attempts = 0
     try:
         process.cpu_percent()
     except psutil.NoSuchProcess:
@@ -661,6 +722,20 @@ def wait_ready(args: argparse.Namespace) -> int:
             print("gamedriver: process exited during readiness probe", file=sys.stderr)
             return 1
         elapsed = time.monotonic() - (deadline - args.timeout)
+        menu_verified = True
+        if os.name != "nt" and rendered and not resource_loading and elapsed >= args.minimum:
+            import linux_runtime
+            frame = capture_screen()
+            action, coordinate = linux_runtime.menu_action(frame)
+            menu_verified = action == "clear" and main_menu_new_game_button_state(frame)[0]
+            if coordinate:
+                modal_attempts += 1
+                if modal_attempts > 4:
+                    print("gamedriver: repeated first-run modal; refusing blind retries", file=sys.stderr)
+                    return 2
+                activate_window()
+                click_normalized(*coordinate)
+                print(f"gamedriver: dismissed identified {action} modal", flush=True)
         print(
             f"wait {elapsed:5.0f}s window={bool(window)} responsive={responsive} rendered={rendered} "
             f"nonblack={non_black:.1%} resources={resource_loading} "
@@ -673,6 +748,7 @@ def wait_ready(args: argparse.Namespace) -> int:
             and responsive
             and rendered
             and not resource_loading
+            and menu_verified
             and elapsed >= args.minimum
             and quiet >= args.quiet_seconds
             and cpu < args.max_cpu
@@ -692,6 +768,9 @@ def wait_ready(args: argparse.Namespace) -> int:
 
 
 def activate_window(*, require_foreground: bool = True):
+    if os.name != "nt":
+        import linux_runtime
+        return linux_runtime.activate(process_from_state().pid, WINDOW_WIDTH, WINDOW_HEIGHT, require_foreground)
     window = find_window()
     if not window:
         raise RuntimeError("EU5 window not found")
@@ -835,7 +914,7 @@ def activate_window(*, require_foreground: bool = True):
 
 
 def focus_game():
-    import pyautogui
+    pyautogui = input_backend()
 
     window = activate_window(require_foreground=False)
     pyautogui.click(
@@ -847,13 +926,13 @@ def focus_game():
 
 
 def screenshot(args: argparse.Namespace) -> int:
-    import pyautogui
+    pyautogui = input_backend()
 
     session = args.session or datetime.now().strftime("%Y%m%d_%H%M%S")
     target = ROOT / "docs/screens" / session / f"{args.name}.png"
     target.parent.mkdir(parents=True, exist_ok=True)
     window = activate_window(require_foreground=True)
-    image = pyautogui.screenshot(
+    image = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     image.save(target)
@@ -862,7 +941,7 @@ def screenshot(args: argparse.Namespace) -> int:
 
 
 def click(args: argparse.Namespace) -> int:
-    import pyautogui
+    pyautogui = input_backend()
 
     x, y = click_normalized(args.x, args.y, button=args.button)
     time.sleep(args.settle)
@@ -878,7 +957,7 @@ def click(args: argparse.Namespace) -> int:
         session = args.session or datetime.now().strftime("%Y%m%d_%H%M%S")
         target = ROOT / "docs/screens" / session / f"{args.capture}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
-        image = pyautogui.screenshot(
+        image = capture_screen(
             region=(window.left, window.top, window.width, window.height)
         )
         image.save(target)
@@ -888,7 +967,7 @@ def click(args: argparse.Namespace) -> int:
 
 def click_normalized(x_fraction: float, y_fraction: float, *, button: str = "left") -> tuple[int, int]:
     """Click a fixed-window UI target expressed as a fraction of the client area."""
-    import pyautogui
+    pyautogui = input_backend()
 
     # The autonomous runner may leave the pointer at a desktop corner between
     # invocations.  PyAutoGUI otherwise aborts before it can move into the
@@ -914,10 +993,10 @@ def click_normalized(x_fraction: float, y_fraction: float, *, button: str = "lef
 
 def save_window_capture(target: Path) -> object:
     """Capture the PID-verified topmost EU5 rectangle, never the wider desktop."""
-    import pyautogui
+    pyautogui = input_backend()
 
     window = activate_window(require_foreground=True)
-    image = pyautogui.screenshot(
+    image = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -959,7 +1038,7 @@ def wait_for_observer_pause(timeout: int, poll_interval: float = 1.0) -> bool:
     centered crop alone is deliberately insufficient: a red political-map
     region can occupy the same pixels while the lobby is still active.
     """
-    import pyautogui
+    pyautogui = input_backend()
 
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -967,7 +1046,7 @@ def wait_for_observer_pause(timeout: int, poll_interval: float = 1.0) -> bool:
             window = activate_window(require_foreground=True)
         except RuntimeError:
             return False
-        image = pyautogui.screenshot(
+        image = capture_screen(
             region=(window.left, window.top, window.width, window.height)
         )
         observer_hud, paused, ratio, dark_ratio, light_ratio = (
@@ -1126,13 +1205,13 @@ def country_selection_frame_present(window) -> tuple[bool, float, float, float]:
     captures and 61 menu/loading captures in ``docs/screens``.
     """
     import colorsys
-    import pyautogui
+    pyautogui = input_backend()
 
     left = window.left + round(window.width * 0.35)
-    top = window.top + round(window.height * 0.035)
+    top = window.top + round(window.height * (0.003 if os.name != "nt" else 0.035))
     width = max(1, round(window.width * 0.35))
     height = max(1, round(window.height * 0.03))
-    image = pyautogui.screenshot(region=(left, top, width, height)).convert("RGB")
+    image = capture_screen(region=(left, top, width, height)).convert("RGB")
     image = image.resize((200, 16))
     pixels = list(
         image.get_flattened_data()
@@ -1177,7 +1256,7 @@ def observer_confirmation_dialog_state(image) -> tuple[bool, float, float]:
     return dark_ratio >= 0.65 and blue_ratio >= 0.12, dark_ratio, blue_ratio
 
 
-def observer_start_button_state(image) -> tuple[bool, float, float]:
+def observer_start_button_state(image, *, require_label=False) -> tuple[bool, float, float]:
     """Detect the bottom-centre gold Observer start control.
 
     ENDÓRË's dark-bronze button fills most of this crop, while the installed
@@ -1206,7 +1285,12 @@ def observer_start_button_state(image) -> tuple[bool, float, float]:
         and red > 90
         for red, green, blue in pixels
     ) / len(pixels)
-    return dark_ratio >= 0.38 and gold_ratio >= 0.08, dark_ratio, gold_ratio
+    detected = dark_ratio >= 0.38 and gold_ratio >= 0.08
+    if require_label:
+        import linux_runtime
+        text = linux_runtime.read_text(image, (.39, .85, .61, .90))
+        detected = "start observing the game" in text
+    return detected, dark_ratio, gold_ratio
 
 
 def observer_toggle_ready(confirmation_seen: bool, start_visible: bool) -> bool:
@@ -1348,7 +1432,7 @@ def enter_live_observer(args: argparse.Namespace, target_dir: Path, prefix: str)
         # shell that launched this command. Explicitly foreground the verified
         # leased PID so the first UI click is not consumed merely activating it.
         activate_window(require_foreground=True)
-        click_normalized(0.23, 0.047)
+        click_normalized(0.23, 0.018 if os.name != "nt" else 0.047)
         time.sleep(args.ui_settle)
         enabled_image = save_window_capture(
             target_dir / f"{prefix}_observer_enabled_attempt{observer_attempt}.png"
@@ -1358,14 +1442,16 @@ def enter_live_observer(args: argparse.Namespace, target_dir: Path, prefix: str)
         confirmation, confirmation_dark, confirmation_blue = (
             observer_confirmation_dialog_state(enabled_image)
         )
-        start_visible, start_dark, start_gold = observer_start_button_state(enabled_image)
+        start_visible, start_dark, start_gold = observer_start_button_state(
+            enabled_image, require_label=os.name != "nt"
+        )
         if confirmation:
             # With country changes prohibited by the active game rule, toggling
             # Observer opens a confirmation dialog. Accept only after its
             # button-row signature is visible; a missed Observe click must not
             # turn this coordinate into an unrelated map selection.
             activate_window(require_foreground=True)
-            click_normalized(0.60, 0.606)
+            click_normalized(0.60, 0.582 if os.name != "nt" else 0.606)
             time.sleep(args.ui_settle)
             accepted_image = save_window_capture(
                 target_dir
@@ -1373,7 +1459,7 @@ def enter_live_observer(args: argparse.Namespace, target_dir: Path, prefix: str)
             )
             accepted_image.save(target_dir / f"{prefix}_observer_rule_accepted.png")
             start_visible, start_dark, start_gold = observer_start_button_state(
-                accepted_image
+                accepted_image, require_label=os.name != "nt"
             )
         # In this single-player ruleset a successful Observer toggle always
         # presents the blocking-country confirmation first. The ordinary
@@ -1407,7 +1493,7 @@ def enter_live_observer(args: argparse.Namespace, target_dir: Path, prefix: str)
         # the former 0.42 target can fall outside the ordinary selection
         # button after a missed toggle and conceal the state error.
         activate_window(require_foreground=True)
-        click_normalized(0.50, 0.86)
+        click_normalized(0.50, 0.876 if os.name != "nt" else 0.86)
         time.sleep(args.ui_settle)
         save_window_capture(target_dir / f"{prefix}_start_attempt{start_attempt}.png")
         if wait_for_observer_pause(max(15, args.live_timeout // 2)):
@@ -1605,7 +1691,7 @@ def new_observer(args: argparse.Namespace) -> int:
     # foreground click during the menu's final composited frame.
     transition_started = False
     for click_attempt in range(1, args.new_game_attempts + 1):
-        click_normalized(0.14, 0.420)
+        click_normalized(0.125, 0.368) if os.name != "nt" else click_normalized(0.14, 0.420)
         time.sleep(args.ui_settle)
         click_capture = target_dir / f"fresh_new_game_clicked_attempt{click_attempt}.png"
         post_click_image = save_window_capture(click_capture)
@@ -1778,7 +1864,7 @@ def observer_recover(args: argparse.Namespace) -> int:
 
 def drag(args: argparse.Namespace) -> int:
     """Drag across the rendered game window using normalized coordinates."""
-    import pyautogui
+    pyautogui = input_backend()
 
     # Window activation is sufficient for pointer drags. Unlike `focus_game`,
     # it does not click the map first and therefore preserves the inspected
@@ -1823,7 +1909,7 @@ def drag(args: argparse.Namespace) -> int:
 
 def move(args: argparse.Namespace) -> int:
     """Move the pointer without clicking, for edge-scroll and hover probes."""
-    import pyautogui
+    pyautogui = input_backend()
 
     window = activate_window()
     if not (0 <= args.x <= 1 and 0 <= args.y <= 1):
@@ -1844,7 +1930,7 @@ def move(args: argparse.Namespace) -> int:
 
 def scroll(args: argparse.Namespace) -> int:
     """Turn the mouse wheel at a normalized in-window point for map zoom probes."""
-    import pyautogui
+    pyautogui = input_backend()
 
     window = activate_window()
     if not (0 <= args.x <= 1 and 0 <= args.y <= 1):
@@ -1860,7 +1946,9 @@ def scroll(args: argparse.Namespace) -> int:
     direction = 1 if args.clicks > 0 else -1
     interval = args.duration / detents if detents else 0.0
     for _ in range(detents):
-        if args.backend == "post":
+        if os.name != "nt":
+            pyautogui.scroll(direction)
+        elif args.backend == "post":
             # Some Clausewitz windows ignore the synthesized global input used
             # by pyautogui while still consuming ordinary WM_MOUSEWHEEL
             # messages. Deliver the message to the verified EU5 window, with
@@ -1903,7 +1991,7 @@ def scroll(args: argparse.Namespace) -> int:
 
 
 def hotkey(args: argparse.Namespace) -> int:
-    import pyautogui
+    pyautogui = input_backend()
 
     window = focus_game()
     keys = tuple(part.strip() for part in args.keys.split("+") if part.strip())
@@ -1916,7 +2004,7 @@ def hotkey(args: argparse.Namespace) -> int:
         session = args.session or datetime.now().strftime("%Y%m%d_%H%M%S")
         target = ROOT / "docs/screens" / session / f"{args.capture}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
-        image = pyautogui.screenshot(
+        image = capture_screen(
             region=(window.left, window.top, window.width, window.height)
         )
         image.save(target)
@@ -1931,14 +2019,34 @@ def press_console_key(vk: int) -> None:
 
 
 def press_scan_code(scan_code: int) -> None:
+    if os.name != "nt":
+        import linux_runtime
+        linux_runtime.scan_key(scan_code)
+        return
     key_up = 0x0002
     scan_flag = 0x0008
     ctypes.windll.user32.keybd_event(0, scan_code, scan_flag, 0)
     ctypes.windll.user32.keybd_event(0, scan_code, scan_flag | key_up, 0)
 
 
+def toggle_console() -> None:
+    if os.name != "nt":
+        pyautogui = input_backend()
+        pyautogui.keyDown("f6")
+        time.sleep(.15)
+        pyautogui.keyUp("f6")
+    else:
+        press_scan_code(0x29)
+
+
 def debug_console_visible(image) -> bool:
-    """Detect the fixed console prompt/toolbox gold treatment in live EU5."""
+    """Verify the live console's fixed toolbox headings or Windows treatment."""
+    if os.name != "nt":
+        import linux_runtime
+        headings = (("toolbox", (.008, .718, .14, .748)),
+                    ("2d tools", (.008, .816, .13, .855)),
+                    ("3d editors", (.008, .916, .14, .952)))
+        return all(label in linux_runtime.read_text(image, box) for label, box in headings)
     rgb = image.convert("RGB")
     width, height = rgb.size
     gold = 0
@@ -1958,7 +2066,7 @@ def debug_console_visible(image) -> bool:
 
 
 def console(args: argparse.Namespace) -> int:
-    import pyautogui
+    pyautogui = input_backend()
 
     # The debug console is a window-level surface; foregrounding it must not
     # first select a map country, which made country-inspection runs unstable.
@@ -1968,13 +2076,13 @@ def console(args: argparse.Namespace) -> int:
     if args.already_open:
         pyautogui.click(
             window.left + int(window.width * 0.14),
-            window.top + int(window.height * 0.74),
+            window.top + int(window.height * (0.694 if os.name != "nt" else 0.74)),
         )
         time.sleep(0.4)
     else:
-        press_scan_code(0x29)
+        toggle_console()
         time.sleep(1)
-    console_frame = pyautogui.screenshot(
+    console_frame = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     if not debug_console_visible(console_frame):
@@ -1984,7 +2092,11 @@ def console(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 2
-    if args.paste:
+    if os.name != "nt":
+        import linux_runtime
+        click_normalized(.14, .694)
+        linux_runtime.type_text(args.command, process_from_state().pid)
+    elif args.paste:
         import pyperclip
 
         pyperclip.copy(args.command)
@@ -1999,38 +2111,57 @@ def console(args: argparse.Namespace) -> int:
     press_scan_code(0x1C)
     time.sleep(args.settle)
     if not args.leave_open:
-        press_scan_code(0x29)
+        toggle_console()
         time.sleep(0.5)
     print(f"console command sent: {args.command}")
     return 0
 
 
 def terrain_map(args: argparse.Namespace) -> int:
-    """Activate the native default Terrain map mode via its installed binding.
+    """Activate the native default Terrain map mode through its pinned slot.
 
     ``mapmode terrain`` is not a console command in retail EU5; it is a GUI
     data-model action.  The first pinned slot is Terrain by default, and the
     shipped input profile exposes that exact route as Ctrl+Q.  Send physical
-    scan code 0x10 while holding Ctrl so a French AZERTY desktop cannot turn
-    the intended game shortcut into a different logical key.
+    scan code 0x10 while holding Ctrl on Windows. On Linux, verify and click
+    the native slot tooltip because its modifier shortcut did not execute.
     """
-    import pyautogui
+    pyautogui = input_backend()
 
-    window = focus_game()
-    ctrl_down = 0x0000
-    ctrl_up = 0x0002
-    ctypes.windll.user32.keybd_event(0x11, 0, ctrl_down, 0)  # VK_CONTROL
-    try:
-        press_scan_code(0x10)  # Q-position scan code used by default.profile
-    finally:
-        ctypes.windll.user32.keybd_event(0x11, 0, ctrl_up, 0)
+    window = activate_window()
+    if os.name != "nt":
+        import linux_runtime
+        # Hover the native slot first. If the bar is collapsed, open it and
+        # require its actual Terrain tooltip before selecting anything.
+        def terrain_slot_visible():
+            pyautogui.moveTo(window.left + round(window.width * .35),
+                             window.top + round(window.height * .977))
+            time.sleep(1.5)
+            frame = capture_screen(region=(window.left, window.top, window.width, window.height))
+            return "terrain (default)" in linux_runtime.read_text(frame, (.23, .62, .47, .70))
+        if not terrain_slot_visible():
+            click_normalized(.5, .981)
+            if not terrain_slot_visible():
+                print("gamedriver: native Terrain slot is not visibly available", file=sys.stderr)
+                return 2
+        click_normalized(.35, .977)
+        pyautogui.moveTo(window.left + round(window.width * .5),
+                         window.top + round(window.height * .1))
+    else:
+        ctrl_down = 0x0000
+        ctrl_up = 0x0002
+        ctypes.windll.user32.keybd_event(0x11, 0, ctrl_down, 0)  # VK_CONTROL
+        try:
+            press_scan_code(0x10)  # Q-position scan code used by default.profile
+        finally:
+            ctypes.windll.user32.keybd_event(0x11, 0, ctrl_up, 0)
     time.sleep(args.settle)
-    print("terrain map requested through installed Ctrl+Q slot binding")
+    print("terrain map requested through native Terrain slot")
     if args.capture:
         session = args.session or datetime.now().strftime("%Y%m%d_%H%M%S")
         target = ROOT / "docs/screens" / session / f"{args.capture}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
-        image = pyautogui.screenshot(
+        image = capture_screen(
             region=(window.left, window.top, window.width, window.height)
         )
         image.save(target)
@@ -2077,7 +2208,7 @@ def goto_location(args: argparse.Namespace) -> int:
     ``Camera.SetTransform`` ABI.  A measured screen change remains mandatory,
     so a typed but ignored command cannot label a screenshot.
     """
-    import pyautogui
+    pyautogui = input_backend()
 
     location = args.location.strip()
     if not location or not re.fullmatch(r"[A-Za-z0-9_]+", location):
@@ -2089,7 +2220,7 @@ def goto_location(args: argparse.Namespace) -> int:
         print(f"gamedriver: {exc}", file=sys.stderr)
         return 1
     window = activate_window()
-    before = pyautogui.screenshot(
+    before = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     result = console(
@@ -2105,12 +2236,12 @@ def goto_location(args: argparse.Namespace) -> int:
         return result
     window = activate_window()
     pyautogui.moveTo(
-        window.left + round(window.width * 0.98),
-        window.top + round(window.height * 0.04),
+        window.left + round(window.width * 0.50),
+        window.top + round(window.height * 0.10),
         duration=0.1,
     )
     time.sleep(1)
-    after = pyautogui.screenshot(
+    after = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     delta = camera_delta_ratio(before, after)
@@ -2133,7 +2264,7 @@ def goto_location(args: argparse.Namespace) -> int:
 
 
 def key(args: argparse.Namespace) -> int:
-    import pyautogui
+    pyautogui = input_backend()
 
     # Preserve map/country selection when sending viewport or UI shortcuts.
     activate_window()
@@ -2182,7 +2313,7 @@ def camera_delta_ratio(before, after) -> float:
 
 def focus_location(args: argparse.Namespace) -> int:
     """Center the live non-debug camera through EU5's clickable native Finder."""
-    import pyautogui
+    pyautogui = input_backend()
     import pyperclip
 
     query = args.query.strip()
@@ -2197,7 +2328,7 @@ def focus_location(args: argparse.Namespace) -> int:
         )
         return 1
     window = activate_window()
-    before = pyautogui.screenshot(
+    before = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     # The installed EU5 right-panel Finder exposes a reliable two-step clickable
@@ -2258,7 +2389,7 @@ def focus_location(args: argparse.Namespace) -> int:
     )
     time.sleep(1)
     window = activate_window()
-    after = pyautogui.screenshot(
+    after = capture_screen(
         region=(window.left, window.top, window.width, window.height)
     )
     delta = camera_delta_ratio(before, after)
@@ -2288,10 +2419,10 @@ def observer_pause_banner(image) -> tuple[bool, float]:
     alternate between accelerating and pausing an Observer playback run.
     """
     width, height = image.size
-    left = int(width * 0.42)
+    left = int(width * 0.44)
     top = int(height * 0.16)
-    right = int(width * 0.58)
-    bottom = int(height * 0.24)
+    right = int(width * 0.56)
+    bottom = int(height * 0.20)
     region = image.crop((left, top, right, bottom)).convert("RGB").resize((80, 40))
     pixels = list(
         region.get_flattened_data()
@@ -2325,7 +2456,7 @@ def observer_hud_banner(image) -> tuple[bool, float, float]:
             int(width * 0.005),
             int(height * 0.070),
             int(width * 0.325),
-            int(height * 0.155),
+            int(height * 0.115),
         )
     ).convert("RGB")
     pixels = list(
@@ -2356,7 +2487,7 @@ def observer_frame_state(
 
 def observer_run(args: argparse.Namespace) -> int:
     """Autonomously keep an active Observer session running and capture evidence."""
-    import pyautogui
+    pyautogui = input_backend()
 
     try:
         process = process_from_state()
@@ -2407,7 +2538,7 @@ def observer_run(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 1
-        image = pyautogui.screenshot(
+        image = capture_screen(
             region=(window.left, window.top, window.width, window.height)
         )
         _, paused, red_ratio, _, _ = observer_frame_state(image)

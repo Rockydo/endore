@@ -158,6 +158,9 @@ def inspect_owner(root: Path, *, reclaim_stale: bool = True) -> dict[str, Any] |
 
 def configured_game_processes(root: Path) -> list[psutil.Process]:
     expected = Path(str(load_config(root)["game_exe"])).resolve()
+    if os.name != "nt":
+        from linux_runtime import game_processes
+        return game_processes(expected)
     result: list[psutil.Process] = []
     for process in psutil.process_iter(("pid", "exe")):
         try:
