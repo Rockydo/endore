@@ -1,4 +1,4 @@
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py new-observer --visual-map --session 20260910_linux_camera_logging_v2 --debug-mode
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py new-observer --visual-map --session 20260910_linux_camera_logging_v2 --debug-mode
 {
   "pid": 1178704,
   "process_create_time": 1789025811.14,
@@ -14,10 +14,10 @@
     "-debug_mode",
     "--log-settings=U:/endore_test_log_settings.json"
   ],
-  "user_dir": "/home/alvinh/ai/endore_user_data",
+  "user_dir": "/mnt/data/ai/Games/Modding/EU5/endore_user_data",
   "error_log_initial_size": 0,
   "mode": "mod",
-  "repo": "/home/alvinh/ai/endore",
+  "repo": "/mnt/data/ai/Games/Modding/EU5/endore",
   "slot_token": "8c737d9615c942ca90a731c30261c920",
   "slot_scope": "session",
   "tree_fingerprint": "e1b89ca0891a2a80f4c9c39e8b582f2e75a33a29c7ca585b6d63754afa8f4091"
@@ -34,63 +34,63 @@ wait    42s window=True responsive=True rendered=True nonblack=99.9% resources=T
 wait    47s window=True responsive=True rendered=True nonblack=99.9% resources=True resource_brown=46.5% debug=98304 quiet=10s game_init=active cpu=107.0%
 wait    52s window=True responsive=True rendered=True nonblack=99.9% resources=False resource_brown=0.0% debug=98304 quiet=15s game_init=active cpu=106.0%
 gamedriver: menu-ready heuristic passed
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_menu.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_new_game_clicked_attempt1.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_new_game_clicked.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_menu.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_new_game_clicked_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_new_game_clicked.png
 gamedriver: New Game joined the active MainMenu->Game transaction
 gamedriver: country-selection frame proved MainMenu->Game completion after 7.1s (logged completion markers unavailable)
 gamedriver: waiting past post-cache loading window=True responsive=True rendered=True country=True stable=0.0s bar_s=0.525 bar_v=0.219 bar_var=0.0079
 gamedriver: post-cache window interactive (stable=7.1s nonblack=100.0% bar_s=0.525 bar_v=0.219 bar_var=0.0079)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_country_select.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_observer_enabled_attempt1.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_observer_rule_accepted_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_country_select.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_observer_enabled_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_observer_rule_accepted_attempt1.png
 gamedriver: Observer start control detected (attempt=1 dark=0.762 gold=0.063)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_start_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_start_attempt1.png
 gamedriver: live Observer HUD detected (paused=True red=0.478 dark=0.861 light=0.039)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_live.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/fresh_live.png
 gamedriver: fresh new game entered live Observer
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py terrain-map --settle 3 --capture 00_terrain_mode --session 20260910_linux_camera_logging_v2
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py terrain-map --settle 3 --capture 00_terrain_mode --session 20260910_linux_camera_logging_v2
 terrain map requested through native Terrain slot
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/00_terrain_mode.png
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py goto-location me_land_4390 --settle 4
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/00_terrain_mode.png
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py goto-location me_land_4390 --settle 4
 console command sent: Camera.SetTransform 6356 0 6192 1800 72 0
 gamedriver: centered internal location 'me_land_4390' (camera_delta=0.116656)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py scroll -2 --settle 4
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py scroll -2 --settle 4
 scrolled -2 post detents at normalized (0.500, 0.500)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 01_shire_old_forest_regional --session 20260910_linux_camera_logging_v2
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 01_shire_old_forest_regional --session 20260910_linux_camera_logging_v2
 moved normalized (0.500, 0.100) to (960, 144)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/01_shire_old_forest_regional.png
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py scroll 10 --settle 4
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/01_shire_old_forest_regional.png
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py scroll 10 --settle 4
 scrolled +10 post detents at normalized (0.500, 0.500)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 01_shire_old_forest_close --session 20260910_linux_camera_logging_v2
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 01_shire_old_forest_close --session 20260910_linux_camera_logging_v2
 moved normalized (0.500, 0.100) to (960, 144)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/01_shire_old_forest_close.png
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py goto-location caras_galadhon --settle 4
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/01_shire_old_forest_close.png
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py goto-location caras_galadhon --settle 4
 console command sent: Camera.SetTransform 8508 0 5276 1800 72 0
 gamedriver: centered internal location 'caras_galadhon' (camera_delta=0.101477)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py scroll -4 --settle 4
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py scroll -4 --settle 4
 scrolled -4 post detents at normalized (0.500, 0.500)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 03_misty_anduin_regional --session 20260910_linux_camera_logging_v2
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 03_misty_anduin_regional --session 20260910_linux_camera_logging_v2
 moved normalized (0.500, 0.100) to (960, 144)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/03_misty_anduin_regional.png
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py goto-location moria --settle 4
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/03_misty_anduin_regional.png
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py goto-location moria --settle 4
 console command sent: Camera.SetTransform 8028 0 5444 1800 72 0
 gamedriver: centered internal location 'moria' (camera_delta=0.079334)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py scroll 7 --duration 3 --settle 5
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py scroll 7 --duration 3 --settle 5
 scrolled +7 post detents at normalized (0.500, 0.500)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 03_misty_anduin_close --session 20260910_linux_camera_logging_v2
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py move 0.50 0.10 --settle 3 --capture 03_misty_anduin_close --session 20260910_linux_camera_logging_v2
 moved normalized (0.500, 0.100) to (960, 144)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/03_misty_anduin_close.png
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py observer --seconds 15.0 --maximum-speed --capture-interval 20 --status-interval 10 --session 20260910_linux_camera_logging_v2
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/observer_0000.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/03_misty_anduin_close.png
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py observer --seconds 15.0 --maximum-speed --capture-interval 20 --status-interval 10 --session 20260910_linux_camera_logging_v2
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/observer_0000.png
 observer   1.9s paused=False banner_red=0.000 resumes=0 captures=1
 observer  10.1s paused=False banner_red=0.000 resumes=0 captures=1
 gamedriver: observer interval complete (15.0s; resumes=0; captures=1; error_log=184)
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py console effect test_log = { name = me_m2_map_test text = me_m2_map_runtime_pass_20260910_linux_camera_logging_v2 } --paste --settle 3
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py console effect test_log = { name = me_m2_map_test text = me_m2_map_runtime_pass_20260910_linux_camera_logging_v2 } --paste --settle 3
 console command sent: effect test_log = { name = me_m2_map_test text = me_m2_map_runtime_pass_20260910_linux_camera_logging_v2 }
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py screenshot 99_runtime_test --session 20260910_linux_camera_logging_v2
-/home/alvinh/ai/endore/docs/screens/20260910_linux_camera_logging_v2/99_runtime_test.png
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py screenshot 99_runtime_test --session 20260910_linux_camera_logging_v2
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_camera_logging_v2/99_runtime_test.png
 capture_m2_theatres: runtime-test tests.log: [TEST_NAME][me_m2_map_test][CUSTOM_MESSAGE][me_m2_map_runtime_pass_20260910_linux_camera_logging_v2][DATE][3018]
 capture_m2_theatres: PASS debug navigation calibration; non-debug deep-log acceptance remains required
-+ /home/alvinh/ai/endore/.venv/bin/python /home/alvinh/ai/endore/tools/gamedriver.py stop
++ /mnt/data/ai/Games/Modding/EU5/endore/.venv/bin/python /mnt/data/ai/Games/Modding/EU5/endore/tools/gamedriver.py stop
 gamedriver: stopped configured EU5 session: 1178704

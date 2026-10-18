@@ -1,6 +1,6 @@
 # Progress
 
-## 2026-09-10 — Linux recovery in progress
+## 2026-09-10 — Linux recovery verified; M2 resumed
 
 Full Git/LFS history recovered at e408a35; isolated Proton launch restored. Actual
 Middle-earth country selection and live Observer at TA 3018 confirmed; input-driven
@@ -19,6 +19,9 @@ lines, and all seven static validation stages passed. Durable evidence:
 `docs/migration/linux_20260910/`. A separate fresh non-debug 45-second run
 advanced to 16 January with no unexpected errors. Full physical-atlas acceptance
 remains pending, including the demonstrated Earth-formable quarantine leak.
+The complete migration is committed locally as `19b1fa7`. The mandatory push
+was attempted and failed because Git transport has no credentials; the existing
+publishing blocker remains open. Work continues on the demonstrated M2 leak.
 See `LINUX_MIGRATION.md` for evidence and path mappings. M2 is still reopened.
 
 ## 2026-08-06

@@ -1,6 +1,6 @@
 # ENDORE backlog
 
-## Priority zero — finish Linux migration
+## Linux migration — verified; publishing pending
 
 - [X] Complete deterministic generated-terrain rebuild and `make validate`.
 - [X] Calibrate client-coordinate UI guards and first-run modal handling.
@@ -8,8 +8,10 @@
 - [X] Fix debug-console input with independent camera/country execution proof.
 - [X] Restore structured engine-test logging; reject console echoes as assertions.
 - [X] Complete fresh paired `make smoke` and short automated live-game verification.
-- [ ] Commit the coherent green migration batch and push.
-- [ ] Resume the source-backed M2 physical-map acceptance tasks below.
+- [X] Commit the coherent green migration batch (`19b1fa7`).
+- [ ] Push the migration commit when Git transport authentication is available;
+  the attempted push failed and is recorded in BLOCKERS. Continue local M2 work.
+- [X] Resume the source-backed M2 physical-map acceptance tasks below.
 
 This is the authoritative forward backlog, not a changelog. Every bullet uses `[ ]` or
 `[X]`. Work always starts with the first unblocked unchecked task. Completed evidence

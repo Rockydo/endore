@@ -720,3 +720,10 @@ This is now the Linux launch implementation. The repeated paired vanilla/mod
 smoke passed on 10 September with zero new lines and the exact Linux tree
 fingerprint. See `endore-migration/smoke-steam-runtime-02.log`. M2 physical-map
 acceptance remains a separate open gate.
+
+
+10 September publishing retry: the verified Linux migration was committed as
+`19b1fa7`; `git push origin main` again failed because HTTPS Git cannot obtain a
+username with prompts disabled. The local commit is preserved. The authenticated
+connector still does not supply a supported upload route for its new LFS cache
+object. Continue local M2 work under the master plan's explicit auth exception.

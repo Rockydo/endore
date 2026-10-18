@@ -1,25 +1,25 @@
 # Linux recovery — 2026-09-09
 
 The migrated governing plan was found at
-`/home/alvinh/ai/AI/endore_plan/ENDORE_MASTER_PLAN.md` and read fully. The recovered
+`/mnt/data/ai/Games/Modding/EU5/endore_plan/ENDORE_MASTER_PLAN.md` and read fully. The recovered
 repository's plan includes the later advances directive; it remains authoritative.
 Both ANTIQVITAS governing files were read before adapting the runtime.
 
 Full Git history and LFS assets were recovered from `Rockydo/endore` into
-`/home/alvinh/ai/endore`, starting from main `e408a35`. The older `origin/wip/current`
+`/mnt/data/ai/Games/Modding/EU5/endore`, starting from main `e408a35`. The older `origin/wip/current`
 was retained. No migrated mod working directory was found in the searched local
 workspace or read-only external transfer disk. Thus unpushed Windows changes, if
 any existed, have not been recovered. The reference conversion is a separate full
-clone at `/home/alvinh/ai/antiqvitas-reference`; treat it as read-only.
+clone at `/mnt/data/ai/Games/Modding/EU5/antiqvitas`; treat it as read-only.
 
 Current paths replace the historical G: layout under the plan's installed-evidence
 precedence rule and the owner's explicit Linux migration instruction:
 
-- Workspace: `/home/alvinh/ai`.
-- Installed game: `~/.local/share/Steam/steamapps/common/Europa Universalis V`.
-- Isolated user data: `/home/alvinh/ai/endore_user_data`.
-- Isolated Proton prefix: `/home/alvinh/ai/endore_runtime/proton`.
-- Runtime state: `/home/alvinh/ai/endore_runtime/state`.
+- Workspace: `/mnt/data/ai`.
+- Installed game: `/mnt/data/ai/Games/SteamLibrary/steamapps/common/Europa Universalis V`.
+- Isolated user data: `/mnt/data/ai/Games/Modding/EU5/endore_user_data`.
+- Isolated Proton prefix: `/mnt/data/ai/Games/Modding/EU5/endore_runtime/proton`.
+- Runtime state: `/mnt/data/ai/Games/Modding/EU5/endore_runtime/state`.
 - Shared EU5 lease: `/home/alvinh/ai/eu5_runtime/slot`.
 
 Steam completed installation of build 24187685, the same build used by the

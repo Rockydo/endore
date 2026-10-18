@@ -3,20 +3,21 @@
   "steam_dir": "/home/alvinh/.local/share/Steam",
   "steam_exe": "/usr/bin/steam",
   "steam_libraries": [
-    "/home/alvinh/.local/share/Steam"
+    "/home/alvinh/.local/share/Steam",
+    "/mnt/data/ai/Games/SteamLibrary"
   ],
-  "game_dir": "/home/alvinh/.local/share/Steam/steamapps/common/Europa Universalis V",
-  "game_exe": "/home/alvinh/.local/share/Steam/steamapps/common/Europa Universalis V/binaries/eu5.exe",
+  "game_dir": "/mnt/data/ai/Games/SteamLibrary/steamapps/common/Europa Universalis V",
+  "game_exe": "/mnt/data/ai/Games/SteamLibrary/steamapps/common/Europa Universalis V/binaries/eu5.exe",
   "game_build_id": "24187685",
   "game_app_id": "3450310",
-  "game_manifest": "/home/alvinh/.local/share/Steam/steamapps/appmanifest_3450310.acf",
-  "work_drive": "/home/alvinh/ai",
-  "repo_dir": "/home/alvinh/ai/endore",
+  "game_manifest": "/mnt/data/ai/Games/SteamLibrary/steamapps/appmanifest_3450310.acf",
+  "work_drive": "/mnt/data/ai",
+  "repo_dir": "/mnt/data/ai/Games/Modding/EU5/endore",
   "documents_dir": "/home/alvinh/Documents",
-  "user_dir": "/home/alvinh/ai/endore_user_data",
+  "user_dir": "/mnt/data/ai/Games/Modding/EU5/endore_user_data",
   "user_dir_ascii_safe": true,
-  "candidate_relocated_user_dir": "/home/alvinh/ai/endore_user_data",
-  "mod_dir": "/home/alvinh/ai/endore_user_data/mod/endore",
+  "candidate_relocated_user_dir": "/mnt/data/ai/Games/Modding/EU5/endore_user_data",
+  "mod_dir": "/mnt/data/ai/Games/Modding/EU5/endore_user_data/mod/endore",
   "mod_visibility": "user_dir_relocation+symlink",
   "free_bytes": {
     "work_drive": 1403232374784,
@@ -25,8 +26,8 @@
   "platform": "linux-proton",
   "proton": "/home/alvinh/.local/share/Steam/steamapps/common/Proton - Experimental/proton",
   "steam_runtime": "/home/alvinh/.local/share/Steam/steamapps/common/SteamLinuxRuntime_4/run",
-  "proton_prefix": "/home/alvinh/ai/endore_runtime/proton",
-  "runtime_state_dir": "/home/alvinh/ai/endore_runtime/state",
-  "reference_repo": "/home/alvinh/ai/antiqvitas-reference",
+  "proton_prefix": "/mnt/data/ai/Games/Modding/EU5/endore_runtime/proton",
+  "runtime_state_dir": "/mnt/data/ai/Games/Modding/EU5/endore_runtime/state",
+  "reference_repo": "/mnt/data/ai/Games/Modding/EU5/antiqvitas",
   "renderer": "DX12"
 }

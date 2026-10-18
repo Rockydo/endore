@@ -12,7 +12,7 @@ cartography_reference_audit: PASS
 m2_controls: PASS
 [6/7] tools/m2_world.py
 m2_world: controls PASS
-/home/alvinh/ai/endore/.venv/lib/python3.12/site-packages/PIL/Image.py:3578: DecompressionBombWarning: Image size (134217728 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+/mnt/data/ai/Games/Modding/EU5/endore/.venv/lib/python3.12/site-packages/PIL/Image.py:3578: DecompressionBombWarning: Image size (134217728 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
   warnings.warn(
 m2_world: locations PASS
 m2_world: definitions PASS
@@ -20,7 +20,7 @@ m2_world: heightmap PASS
 m2_world: materials PASS
 gen_terrain_cache: PASS (174,763 indexed tiles, Arda material paint, zero Earth decal layers)
 m2_world: terrain_cache PASS
-/home/alvinh/ai/endore/.venv/lib/python3.12/site-packages/PIL/Image.py:3578: DecompressionBombWarning: Image size (134217728 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+/mnt/data/ai/Games/Modding/EU5/endore/.venv/lib/python3.12/site-packages/PIL/Image.py:3578: DecompressionBombWarning: Image size (134217728 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
   warnings.warn(
 m2_world: rivers PASS
 m2_world: adjacencies PASS

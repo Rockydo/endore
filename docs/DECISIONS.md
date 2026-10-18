@@ -2249,3 +2249,21 @@ only for explicit maximum-detail probes. A theatre's existing zero/one close val
 one-detent contextual backoff from the eight-detent review scale. This is an evidence
 calibration decision, not a claim that physical geography is complete or an authorization
 to green M2.
+
+
+## 2026-09-10 — Earth formables must be unavailable, not merely reference-valid
+
+The Linux live probe showed Hindustan and subsequently rejected `tag GON` as
+invalid. The generated `HIN_f` overlay explains the failure: geography rewriting
+pointed its required subcontinent at Gondor while leaving potential and allow
+empty. Reference validity alone therefore enabled an Earth nation in Middle-earth.
+
+Disable both potential and allow on every retail formable, including entries
+that omit either field, while preserving registry keys and original condition
+references behind an unconditional false guard. Removing the original condition
+bodies caused three unused-variable errors in fresh smoke; preserving their
+read dependencies is necessary for the retail script graph. This implements the plan's M2 geography
+quarantine requirement. It creates no Middle-earth formables; those remain
+locked to their planned content milestones. Static validation must reject an
+ambiguous or permissive formable, and a live conditional test must prove Gondor
+cannot form Hindustan. No baseline errors are accepted to enable this change.

@@ -294,6 +294,90 @@ def remove_named_blocks(text: str, names: frozenset[str]) -> str:
         cursor = index
 
 
+def top_level_block_headers(text: str) -> list[tuple[str, int]]:
+    """Return database keys and opening-brace ends, ignoring comments/strings."""
+    tokens = re.finditer(r'#[^\r\n]*|"(?:\\.|[^"\\])*"|[A-Za-z0-9_]+|[{}=]', text)
+    headers: list[tuple[str, int]] = []
+    previous: list[str] = []
+    depth = 0
+    for token in tokens:
+        value = token.group()
+        if value.startswith("#"):
+            continue
+        if value == "{":
+            if depth == 0:
+                if len(previous) < 2 or previous[-1] != "=":
+                    raise ValueError("formable database contains an unnamed top-level block")
+                headers.append((previous[-2], token.end()))
+            depth += 1
+        elif value == "}":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("unbalanced formable database")
+        previous = [*previous[-1:], value]
+    if depth:
+        raise ValueError("unterminated formable database")
+    return headers
+
+
+def formable_predicate_blocks(text: str) -> list[tuple[str, str, int, int, int]]:
+    """Locate entry-level predicates, including inline and nested syntax."""
+    top_level_block_headers(text)  # Reject malformed input before rewriting.
+    tokens = re.finditer(r'#[^\r\n]*|"(?:\\.|[^"\\])*"|[A-Za-z0-9_]+|[{}=]', text)
+    previous = []
+    depth = 0
+    entry = None
+    active = None
+    blocks = []
+    for token in tokens:
+        value = token.group()
+        if value.startswith("#"):
+            continue
+        if value == "{":
+            if depth == 0:
+                entry = previous[-2].group()
+            elif (depth == 1 and len(previous) == 2 and previous[-1].group() == "="
+                    and previous[-2].group() in {"potential", "allow"}):
+                active = (entry, previous[-2].group(), previous[-2].start(), token.end())
+            depth += 1
+        elif value == "}":
+            depth -= 1
+            if active is not None and depth == 1:
+                blocks.append((*active, token.end()))
+                active = None
+        previous = [*previous[-1:], token]
+    return blocks
+
+
+def disable_formable_countries(text: str) -> str:
+    """Keep registry/variable references, but make every Earth formable false.
+
+    An empty HIN_f potential accepted Gondor after geography replacement.
+    Preserve the original predicates behind an unconditional false condition:
+    removing them entirely leaves retail variable writers without consumers.
+    """
+    original_keys = [key for key, _ in top_level_block_headers(text)]
+    blocks = formable_predicate_blocks(text)
+    bodies = {}
+    for key, field, _, opening, end in blocks:
+        if (key, field) in bodies:
+            raise ValueError(f"duplicate {field} on formable {key}")
+        bodies[key, field] = text[opening:end - 1]
+    rewritten = text
+    for _, _, start, _, end in reversed(blocks):
+        rewritten = rewritten[:start] + rewritten[end:]
+    headers = top_level_block_headers(rewritten)
+    if [key for key, _ in headers] != original_keys:
+        raise ValueError("formable quarantine changed database registry keys")
+    for key, position in reversed(headers):
+        predicates = []
+        for field in ("potential", "allow"):
+            body = bodies.get((key, field), "")
+            predicates.append(f"\n\t{field} = {{\n\t\talways = no\n\t\tAND = {{{body}\n\t\t}}\n\t}}")
+        rewritten = rewritten[:position] + "".join(predicates) + rewritten[position:]
+    return rewritten
+
+
 def flag_definition_rewrite(text: str) -> str:
     """Keep flag-rule consumers while guarding predicates invalid during setup."""
     # The predicates above live in the scripted-trigger file; this function is
@@ -594,6 +678,8 @@ def expected_overlays() -> dict[str, str]:
                     "\tcountry_modifier = { }\n"
                     "}\n"
                 )
+            if tree == "in_game" and relative_in_tree.startswith("common/formable_countries/"):
+                rewritten = disable_formable_countries(rewritten)
             if (
                 tree == "in_game"
                 and (
@@ -718,6 +804,15 @@ def check() -> list[str]:
             failures.append(f"missing quarantine overlay {relative}")
         elif path.read_text(encoding="utf-8-sig") != text:
             failures.append(f"quarantine overlay differs: {relative}")
+        if relative.startswith("in_game/common/formable_countries/") and path.is_file():
+            actual = path.read_text(encoding="utf-8-sig")
+            predicates = formable_predicate_blocks(actual)
+            for key, _ in top_level_block_headers(actual):
+                for field in ("potential", "allow"):
+                    bodies = [actual[opening:end - 1] for entry, name, _, opening, end in predicates
+                              if entry == key and name == field]
+                    if len(bodies) != 1 or not re.match(r"\s*always\s*=\s*no\b", strip_comments(bodies[0])):
+                        failures.append(f"Earth formable {key} has a permissive or ambiguous {field}")
     stale = [
         path.relative_to(ROOT).as_posix()
         for path in ROOT.rglob("*.txt")

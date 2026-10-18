@@ -12,10 +12,10 @@
     "--ignore-disable-mods-on-crash",
     "--log-settings=U:/endore_test_log_settings.json"
   ],
-  "user_dir": "/home/alvinh/ai/endore_user_data",
+  "user_dir": "/mnt/data/ai/Games/Modding/EU5/endore_user_data",
   "error_log_initial_size": 184,
   "mode": "mod",
-  "repo": "/home/alvinh/ai/endore",
+  "repo": "/mnt/data/ai/Games/Modding/EU5/endore",
   "slot_token": "ca8a6af73aab4fac9a309bd2a06537ea",
   "slot_scope": "session",
   "tree_fingerprint": "e1b89ca0891a2a80f4c9c39e8b582f2e75a33a29c7ca585b6d63754afa8f4091"
@@ -30,33 +30,33 @@ wait    31s window=True responsive=True rendered=True nonblack=99.9% resources=T
 wait    36s window=True responsive=True rendered=True nonblack=99.9% resources=False resource_brown=0.0% debug=98304 quiet=10s game_init=active cpu=109.0%
 wait    42s window=True responsive=True rendered=True nonblack=99.9% resources=False resource_brown=0.0% debug=98304 quiet=16s game_init=active cpu=118.0%
 gamedriver: menu-ready heuristic passed
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_menu.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_new_game_clicked_attempt1.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_new_game_clicked.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_menu.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_new_game_clicked_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_new_game_clicked.png
 gamedriver: New Game joined the active MainMenu->Game transaction
 gamedriver: country-selection frame proved MainMenu->Game completion after 7.2s (logged completion markers unavailable)
 gamedriver: waiting past post-cache loading window=True responsive=True rendered=True country=True stable=0.0s bar_s=0.525 bar_v=0.219 bar_var=0.0079
 gamedriver: post-cache window interactive (stable=7.2s nonblack=100.0% bar_s=0.525 bar_v=0.219 bar_var=0.0079)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_country_select.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_observer_enabled_attempt1.png
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_observer_rule_accepted_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_country_select.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_observer_enabled_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_observer_rule_accepted_attempt1.png
 gamedriver: Observer start control detected (attempt=1 dark=0.762 gold=0.063)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_start_attempt1.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_start_attempt1.png
 gamedriver: live Observer HUD detected (paused=True red=0.478 dark=0.861 light=0.039)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/fresh_live.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/fresh_live.png
 gamedriver: fresh new game entered live Observer
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/observer_0000.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/observer_0000.png
 observer   1.9s paused=False banner_red=0.000 resumes=0 captures=1
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/observer_0001.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/observer_0001.png
 observer  10.3s paused=False banner_red=0.000 resumes=0 captures=2
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/observer_0002.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/observer_0002.png
 observer  21.4s paused=False banner_red=0.000 resumes=0 captures=3
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/observer_0003.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/observer_0003.png
 observer  31.1s paused=False banner_red=0.000 resumes=0 captures=4
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/observer_0004.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/observer_0004.png
 observer  40.9s paused=False banner_red=0.000 resumes=0 captures=5
 gamedriver: observer interval complete (45.0s; resumes=0; captures=5; error_log=95)
-/home/alvinh/ai/endore/docs/screens/20260910_linux_nondebug/nondebug_live_after_play.png
+/mnt/data/ai/Games/Modding/EU5/endore/docs/screens/20260910_linux_nondebug/nondebug_live_after_play.png
 nondebug deep errors: []
 NONDEBUG_LINUX_DEEP: PASS
 gamedriver: stopped configured EU5 session: 1180873
